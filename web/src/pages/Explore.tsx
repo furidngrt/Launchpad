@@ -10,11 +10,11 @@ import { formatEth } from "../lib/format";
 type Tab = "top" | "new" | "near" | "graduated";
 type View = "grid" | "list";
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: "top", label: "Trending", icon: "M4 20V10M10 20V4M16 20v-7M22 20H2" },
-  { id: "new", label: "New", icon: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" },
-  { id: "near", label: "About to graduate", icon: "M3 17l6-6 4 4 8-8M15 7h6v6" },
-  { id: "graduated", label: "Graduated", icon: "M5 12.5 10 17l9-10" },
+const TABS: { id: Tab; label: string }[] = [
+  { id: "top", label: "Top" },
+  { id: "new", label: "Newest" },
+  { id: "near", label: "Near graduation" },
+  { id: "graduated", label: "Graduated" },
 ];
 
 function readView(): View {
@@ -79,16 +79,18 @@ export function Explore() {
   return (
     <div className="explore">
       {!query && (
-        <section className="container hero">
-          <div className="hero-copy">
+        <>
+          <section className="container intro">
             <span className="eyebrow">
               <span className="status-dot live" aria-hidden />
               Live on {chain.name}
             </span>
-            <h1>Fair launches that graduate into liquidity nobody can pull.</h1>
-            <p className="muted">
-              Every token starts on a bonding curve with its whole supply. When the curve fills, it moves into a pool whose liquidity is
-              locked forever, and you keep trading it right here.
+            <h1 className="display">
+              Fair launches that graduate into <em>liquidity nobody can pull.</em>
+            </h1>
+            <p className="intro-lede">
+              Every token starts on a bonding curve with its whole supply. When the curve fills, it moves into a pool whose liquidity is locked forever, and you
+              keep trading it right here.
             </p>
             <div className="hero-actions">
               <Link to="/create" className="btn btn-primary">
@@ -98,7 +100,10 @@ export function Explore() {
                 How it works
               </Link>
             </div>
-            <dl className="hero-stats">
+          </section>
+
+          <section className="container">
+            <dl className="ledger">
               <div>
                 <dt>Launches</dt>
                 <dd>{isLoading ? "—" : stats.total}</dd>
@@ -113,16 +118,19 @@ export function Explore() {
               </div>
               <div>
                 <dt>Raised</dt>
-                <dd>{isLoading ? "—" : `${formatEth(stats.raised, 3)} ETH`}</dd>
+                <dd>
+                  {isLoading ? "—" : formatEth(stats.raised, 3)}
+                  {!isLoading && <span className="unit">ETH</span>}
+                </dd>
               </div>
             </dl>
-          </div>
-          <div className="hero-side">
+          </section>
+
+          <section className="container section">
             {isLoading ? (
               <div className="spotlight">
-                <Skeleton height={64} width={64} radius={16} />
+                <Skeleton height={56} width={56} radius={12} />
                 <Skeleton width="60%" />
-                <Skeleton height={48} />
                 <Skeleton height={8} />
               </div>
             ) : spotlight ? (
@@ -136,40 +144,30 @@ export function Explore() {
                 </Link>
               </div>
             )}
-          </div>
-        </section>
+          </section>
+        </>
       )}
 
-      <section className="container block">
+      <section className="container section">
         <div className="block-head">
-          <h2>{query ? `Results for “${params.get("q")}”` : "Explore launches"}</h2>
-          {data && <span className="muted small">{data.count} total</span>}
+          <h2>{query ? `Results for “${params.get("q")}”` : "All launches"}</h2>
+          {data && <span className="block-count mono">{data.count}</span>}
         </div>
 
         <div className="toolbar">
           <div className="pills" role="tablist" aria-label="Sort and filter">
             {TABS.map((t) => (
               <button key={t.id} role="tab" aria-selected={tab === t.id} className={`pill ${tab === t.id ? "active" : ""}`} onClick={() => setTab(t.id)}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d={t.icon} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
                 {t.label}
               </button>
             ))}
           </div>
           <div className="view-toggle" role="group" aria-label="View">
-            <button className={view === "grid" ? "active" : ""} onClick={() => changeView("grid")} aria-label="Grid view">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <rect x="3" y="3" width="8" height="8" rx="1.5" />
-                <rect x="13" y="3" width="8" height="8" rx="1.5" />
-                <rect x="3" y="13" width="8" height="8" rx="1.5" />
-                <rect x="13" y="13" width="8" height="8" rx="1.5" />
-              </svg>
+            <button className={view === "grid" ? "active" : ""} onClick={() => changeView("grid")} aria-pressed={view === "grid"}>
+              Cards
             </button>
-            <button className={view === "list" ? "active" : ""} onClick={() => changeView("list")} aria-label="List view">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-              </svg>
+            <button className={view === "list" ? "active" : ""} onClick={() => changeView("list")} aria-pressed={view === "list"}>
+              Table
             </button>
           </div>
         </div>
@@ -191,13 +189,26 @@ export function Explore() {
             ))}
           </div>
         ) : isError ? (
-          <EmptyState title="Could not load launches" action={<button className="btn btn-secondary btn-sm" onClick={() => refetch()}>Retry</button>}>
+          <EmptyState
+            title="Could not load launches"
+            action={
+              <button className="btn btn-secondary btn-sm" onClick={() => refetch()}>
+                Retry
+              </button>
+            }
+          >
             The network did not answer. This is usually temporary.
           </EmptyState>
         ) : shown.length === 0 ? (
           <EmptyState
             title={query ? "Nothing matches that search" : tab === "graduated" ? "Nothing has graduated yet" : "No launches here yet"}
-            action={!query && <Link to="/create" className="btn btn-primary btn-sm">Launch a token</Link>}
+            action={
+              !query && (
+                <Link to="/create" className="btn btn-primary btn-sm">
+                  Launch a token
+                </Link>
+              )
+            }
           >
             {query ? "Try a name, a symbol, or paste the full token address." : "Launches appear here the moment they are created."}
           </EmptyState>

@@ -5,15 +5,15 @@ import { resolveMedia } from "../lib/format";
 export function Logo({ size = 26 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="logo-mark">
-      <rect width="32" height="32" rx="8" className="logo-bg" />
-      <path d="M9.5 20 16 11.5l6.5 8.5" className="logo-stroke" />
-      <path d="M16 11.5V23" className="logo-stroke" />
+      <rect width="32" height="32" rx="7" className="logo-bg" />
+      <path d="M8 23.5c7 0 11-3.5 15.5-14" className="logo-stroke" />
+      <circle cx="23.5" cy="9.5" r="2.6" className="logo-dot" />
     </svg>
   );
 }
 
-/** Flat tile colours for tokens without an image. Deep, muted and solid. */
-const TONES = ["#1f5f57", "#7a3b26", "#4c2c6b", "#5b6a1c", "#23426e", "#6b2340", "#2f5a2a", "#6b4a1a", "#2b3f66", "#5a2d5f"];
+/** Flat tile colours for tokens without an image: quiet, earthy, printed-ink tones. */
+const TONES = ["#3d5a4f", "#8a4b32", "#5b5470", "#6b6a3a", "#3f5670", "#7a4552", "#4f6340", "#85663a", "#4a4f63", "#6e5a4b"];
 
 export function toneFor(symbol: string): string {
   let hash = 0;
@@ -39,7 +39,11 @@ export function TokenAvatar({ logo, symbol, size = 40, rounded = 10 }: { logo?: 
     );
   }
   return (
-    <span className="avatar avatar-fallback" style={{ width: size, height: size, borderRadius: rounded, background: toneFor(symbol), fontSize: Math.max(10, size * 0.32) }} aria-hidden>
+    <span
+      className="avatar avatar-fallback"
+      style={{ width: size, height: size, borderRadius: rounded, background: toneFor(symbol), fontSize: Math.max(10, size * 0.32) }}
+      aria-hidden
+    >
       {symbol.slice(0, 3).toUpperCase() || "?"}
     </span>
   );
@@ -52,11 +56,11 @@ export function PhaseBadge({ phase }: { phase: number }) {
 
 export function Change({ bps }: { bps: number }) {
   const up = bps >= 0;
-  const text = bps >= 100_000 ? `${(bps / 10_000 + 1).toFixed(1)}x` : `${Math.abs(bps / 100).toFixed(Math.abs(bps) >= 10_000 ? 0 : 1)}%`;
+  const text = bps >= 100_000 ? `${(bps / 10_000 + 1).toFixed(1)}×` : `${Math.abs(bps / 100).toFixed(Math.abs(bps) >= 10_000 ? 0 : 1)}%`;
   return (
     <span className={`change ${up ? "up" : "down"}`}>
       <span className="change-arrow" aria-hidden>
-        {up ? "▲" : "▼"}
+        {up ? "+" : "−"}
       </span>
       {text}
     </span>
@@ -66,7 +70,14 @@ export function Change({ bps }: { bps: number }) {
 export function Progress({ bps, label, thin = false }: { bps: number; label?: string; thin?: boolean }) {
   const pct = Math.min(100, Math.max(0, bps / 100));
   return (
-    <div className={`progress ${thin ? "thin" : ""}`} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={label ?? "Progress"}>
+    <div
+      className={`progress ${thin ? "thin" : ""}`}
+      role="progressbar"
+      aria-valuenow={Math.round(pct)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label ?? "Progress"}
+    >
       <div className="progress-fill" style={{ width: `${pct}%` }} />
     </div>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { chain } from "../config/wagmi";
@@ -7,24 +7,75 @@ import { useBlockNumber } from "../lib/data";
 import { ConnectButton } from "./ConnectButton";
 import { Logo } from "./ui";
 
+/* ------------------------------------------------------------------ theme */
+
 type Theme = "light" | "dark";
 
+const themeListeners = new Set<() => void>();
+
 function readTheme(): Theme {
-  try {
-    return localStorage.getItem("theme") === "light" ? "light" : "dark";
-  } catch {
-    return "dark";
-  }
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
-function applyTheme(theme: Theme) {
+function setTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  meta?.setAttribute("content", theme === "dark" ? "#0f0f0e" : "#f7f6f2");
   try {
     localStorage.setItem("theme", theme);
   } catch {
     /* storage unavailable */
   }
+  themeListeners.forEach((listener) => listener());
 }
+
+function useTheme(): Theme {
+  return useSyncExternalStore(
+    (listener) => {
+      themeListeners.add(listener);
+      return () => themeListeners.delete(listener);
+    },
+    readTheme,
+    () => "light",
+  );
+}
+
+function ThemeSwitch() {
+  const theme = useTheme();
+  return (
+    <div className="theme-switch" role="group" aria-label="Theme">
+      <button className={theme === "light" ? "active" : ""} onClick={() => setTheme("light")} aria-pressed={theme === "light"}>
+        Light
+      </button>
+      <button className={theme === "dark" ? "active" : ""} onClick={() => setTheme("dark")} aria-pressed={theme === "dark"}>
+        Dark
+      </button>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ icons */
+
+function Icon({ d, size = 16 }: { d: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className="icon">
+      <path d={d} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const ICONS = {
+  tokens: "M4 19.5h16M6.5 16V11M11 16V6.5M15.5 16v-3.5M20 16V8.5",
+  portfolio: "M4 8.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-10ZM8.5 8.5V6A1.5 1.5 0 0 1 10 4.5h4A1.5 1.5 0 0 1 15.5 6v2.5M4 13h16",
+  guide: "M5 4.5h10.5L19 8v11.5H5v-15ZM15 4.5V8.5h4M8.5 12.5h7M8.5 16h5",
+  launch: "M12 5v14M5 12h14",
+  search: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM20 20l-4.5-4.5",
+  menu: "M4 7.5h16M4 12h16M4 16.5h16",
+  close: "M6 6l12 12M18 6 6 18",
+  external: "M14 5h5v5M19 5l-8 8M17 13.5V19H5V7h5.5",
+};
+
+/* ------------------------------------------------------------------ search */
 
 function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?: () => void }) {
   const navigate = useNavigate();
@@ -61,22 +112,97 @@ function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?
         onDone?.();
       }}
     >
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
-        <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
+      <Icon d={ICONS.search} size={15} />
       <input
         ref={input}
         autoFocus={autoFocus}
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Search tokens or paste an address"
+        placeholder="Search name, symbol or address"
         aria-label="Search tokens"
       />
       <kbd>/</kbd>
     </form>
   );
 }
+
+/* ------------------------------------------------------------------ shared */
+
+function NavItem({ to, icon, children, end = false }: { to: string; icon: string; children: ReactNode; end?: boolean }) {
+  return (
+    <NavLink to={to} end={end} className={({ isActive }) => `side-link ${isActive ? "active" : ""}`}>
+      <Icon d={icon} />
+      <span>{children}</span>
+    </NavLink>
+  );
+}
+
+function NetworkStatus() {
+  const { data: block } = useBlockNumber();
+  return (
+    <div className="network">
+      <div className="network-row">
+        <span className={`status-dot ${block ? "live" : ""}`} aria-hidden />
+        <span>{chain.name}</span>
+        <span className="network-block mono">{block ? `#${block.toLocaleString("en-US")}` : "connecting…"}</span>
+      </div>
+      <a className="network-link" href={`${deployment.explorer}/address/${deployment.contracts.LaunchFactory}#code`} target="_blank" rel="noreferrer">
+        Verified contracts
+        <Icon d={ICONS.external} size={13} />
+      </a>
+    </div>
+  );
+}
+
+function pageTitle(pathname: string): string {
+  if (pathname.startsWith("/token/")) return "Token";
+  if (pathname.startsWith("/create")) return "Create";
+  if (pathname.startsWith("/portfolio")) return "Portfolio";
+  if (pathname.startsWith("/how-it-works")) return "How it works";
+  return "Tokens";
+}
+
+/* ------------------------------------------------------------------ sidebar */
+
+/** Desktop navigation rail. Hidden below the tablet breakpoint, where the top
+ * bar takes over with a menu sheet. */
+export function Sidebar() {
+  return (
+    <aside className="sidebar" aria-label="Site">
+      <Link to="/" className="brand" aria-label="Launchpad home">
+        <Logo size={28} />
+        <span className="brand-name">Launchpad</span>
+      </Link>
+
+      <p className="sidebar-intro">Fair token launches on a bonding curve, graduating into liquidity that stays locked.</p>
+
+      <nav className="side-nav" aria-label="Main">
+        <span className="side-heading">Browse</span>
+        <NavItem to="/" end icon={ICONS.tokens}>
+          Tokens
+        </NavItem>
+        <NavItem to="/portfolio" icon={ICONS.portfolio}>
+          Portfolio
+        </NavItem>
+        <NavItem to="/how-it-works" icon={ICONS.guide}>
+          How it works
+        </NavItem>
+
+        <span className="side-heading">Create</span>
+        <NavItem to="/create" icon={ICONS.launch}>
+          Launch a token
+        </NavItem>
+      </nav>
+
+      <div className="sidebar-foot">
+        <NetworkStatus />
+        <ThemeSwitch />
+      </div>
+    </aside>
+  );
+}
+
+/* ------------------------------------------------------------------ top bar */
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -89,76 +215,59 @@ export function Header() {
   }, [location.pathname, location.search]);
 
   return (
-    <header className="header">
-      <div className="container header-inner">
-        <div className="header-left">
-          <Link to="/" className="brand" aria-label="Launchpad home">
-            <Logo />
-            <span>Launchpad</span>
+    <header className="topbar">
+      <div className="topbar-inner">
+        <div className="topbar-left">
+          <Link to="/" className="brand only-mobile" aria-label="Launchpad home">
+            <Logo size={26} />
+            <span className="brand-name">Launchpad</span>
           </Link>
-          <nav className="nav" aria-label="Main">
-            <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
-              Tokens
-            </NavLink>
-            <NavLink to="/portfolio" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
-              Portfolio
-            </NavLink>
-            <NavLink to="/how-it-works" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
-              How it works
-            </NavLink>
-          </nav>
+          <span className="topbar-title only-desktop">{pageTitle(location.pathname)}</span>
         </div>
 
-        <div className="header-search">
+        <div className="topbar-search">
           <SearchBox />
         </div>
 
-        <div className="header-actions">
+        <div className="topbar-actions">
           <button className="icon-button only-mobile" onClick={() => setSearching((v) => !v)} aria-label="Search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
-              <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+            <Icon d={ICONS.search} size={17} />
           </button>
-          <Link to="/create" className="btn btn-primary btn-sm only-desktop">
+          <Link to="/create" className="btn btn-secondary btn-sm only-desktop">
             Launch a token
           </Link>
           <ConnectButton compact />
           <button className="icon-button only-mobile" onClick={() => setOpen((v) => !v)} aria-label="Menu" aria-expanded={open}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-              {open ? (
-                <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              )}
-            </svg>
+            <Icon d={open ? ICONS.close : ICONS.menu} size={17} />
           </button>
         </div>
       </div>
 
       {searching && (
         <div className="mobile-search only-mobile">
-          <div className="container">
-            <SearchBox autoFocus onDone={() => setSearching(false)} />
-          </div>
+          <SearchBox autoFocus onDone={() => setSearching(false)} />
         </div>
       )}
 
       {open && (
         <div className="mobile-sheet only-mobile">
-          <div className="container">
-            <NavLink to="/" end className="sheet-link">
+          <nav className="side-nav" aria-label="Main">
+            <NavItem to="/" end icon={ICONS.tokens}>
               Tokens
-            </NavLink>
-            <NavLink to="/portfolio" className="sheet-link">
+            </NavItem>
+            <NavItem to="/portfolio" icon={ICONS.portfolio}>
               Portfolio
-            </NavLink>
-            <NavLink to="/how-it-works" className="sheet-link">
+            </NavItem>
+            <NavItem to="/how-it-works" icon={ICONS.guide}>
               How it works
-            </NavLink>
-            <Link to="/create" className="btn btn-primary btn-block sheet-cta">
-              Launch a token
-            </Link>
+            </NavItem>
+          </nav>
+          <Link to="/create" className="btn btn-primary btn-block">
+            Launch a token
+          </Link>
+          <div className="sheet-foot">
+            <NetworkStatus />
+            <ThemeSwitch />
           </div>
         </div>
       )}
@@ -166,45 +275,23 @@ export function Header() {
   );
 }
 
+/* ------------------------------------------------------------------ footer */
+
 export function Footer() {
-  const [theme, setTheme] = useState<Theme>(readTheme);
-  const { data: block } = useBlockNumber();
-
-  useEffect(() => applyTheme(theme), [theme]);
-
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div className="footer-left">
-          <span className={`status-dot ${block ? "live" : ""}`} aria-hidden />
-          <span>{chain.name}</span>
-          <span className="muted mono">{block ? `#${block.toLocaleString("en-US")}` : "connecting…"}</span>
-        </div>
-        <div className="footer-right">
+        <p className="footer-legal">
+          Unaudited software on a test network. Launch tokens are volatile and can lose all their value. Names and symbols are not verified; the token address
+          is the only identifier that cannot be copied.
+        </p>
+        <div className="footer-links">
+          <Link to="/how-it-works">How it works</Link>
           <a href={`${deployment.explorer}/address/${deployment.contracts.LaunchFactory}#code`} target="_blank" rel="noreferrer">
             Contracts
           </a>
-          <Link to="/how-it-works">How it works</Link>
-          <div className="theme-switch" role="group" aria-label="Theme">
-            <button className={theme === "dark" ? "active" : ""} onClick={() => setTheme("dark")} aria-label="Dark theme" title="Dark">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <button className={theme === "light" ? "active" : ""} onClick={() => setTheme("light")} aria-label="Light theme" title="Light">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
-                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
+          <span className="muted">Charts by TradingView Lightweight Charts</span>
         </div>
-      </div>
-      <div className="container footer-legal">
-        <p>
-          Unaudited software on a test network. Launch tokens are volatile and can lose all their value. Names and symbols are not verified; the token address is the
-          only identifier that cannot be copied. Charts by TradingView Lightweight Charts.
-        </p>
       </div>
     </footer>
   );

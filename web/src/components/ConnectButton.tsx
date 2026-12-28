@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useAccount, useBalance, useConnect, useDisconnect, useSwitchChain } from "wagmi";
 
@@ -41,39 +42,36 @@ export function ConnectButton({ block = false, compact = false }: { block?: bool
         <button className={`btn ${block ? "btn-primary btn-block" : "btn-secondary btn-sm"}`} onClick={() => setModal(true)}>
           {compact ? "Connect" : "Connect wallet"}
         </button>
-        {modal && (
-          <div className="modal-backdrop" onClick={() => setModal(false)}>
-            <div className="modal" role="dialog" aria-modal="true" aria-label="Connect a wallet" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-head">
-                <h3>Connect a wallet</h3>
-                <button className="btn btn-ghost btn-icon" onClick={() => setModal(false)} aria-label="Close">
-                  ×
-                </button>
-              </div>
-              <div className="wallet-list">
-                {options.map((connector) => (
-                  <button
-                    key={connector.uid}
-                    className="wallet-option"
-                    disabled={isPending}
-                    onClick={() => connect({ connector, chainId: chain.id })}
-                  >
-                    {connector.icon ? <img src={connector.icon} alt="" width={28} height={28} /> : <span className="wallet-glyph" aria-hidden />}
-                    <span>{connector.name === "Injected" ? "Browser wallet" : connector.name}</span>
+        {modal &&
+          createPortal(
+            <div className="modal-backdrop" onClick={() => setModal(false)}>
+              <div className="modal" role="dialog" aria-modal="true" aria-label="Connect a wallet" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-head">
+                  <h3>Connect a wallet</h3>
+                  <button className="btn btn-ghost btn-icon" onClick={() => setModal(false)} aria-label="Close">
+                    ×
                   </button>
-                ))}
+                </div>
+                <div className="wallet-list">
+                  {options.map((connector) => (
+                    <button key={connector.uid} className="wallet-option" disabled={isPending} onClick={() => connect({ connector, chainId: chain.id })}>
+                      {connector.icon ? <img src={connector.icon} alt="" width={28} height={28} /> : <span className="wallet-glyph" aria-hidden />}
+                      <span>{connector.name === "Injected" ? "Browser wallet" : connector.name}</span>
+                    </button>
+                  ))}
+                </div>
+                {error && <p className="form-error">{error.message.split("\n")[0]}</p>}
+                <p className="modal-note">
+                  This app runs on {chain.name}. No wallet installed?{" "}
+                  <a href="https://metamask.io/download/" target="_blank" rel="noreferrer">
+                    Get MetaMask
+                  </a>
+                  .
+                </p>
               </div>
-              {error && <p className="form-error">{error.message.split("\n")[0]}</p>}
-              <p className="modal-note">
-                This app runs on {chain.name}. No wallet installed?{" "}
-                <a href="https://metamask.io/download/" target="_blank" rel="noreferrer">
-                  Get MetaMask
-                </a>
-                .
-              </p>
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body,
+          )}
       </>
     );
   }

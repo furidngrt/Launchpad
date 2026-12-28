@@ -15,7 +15,7 @@ export function LaunchCard({ launch, createdAt }: { launch: LaunchSummary; creat
           <span className="lcard-name truncate">{launch.name}</span>
           <span className="lcard-sub">
             <span className="mono">${launch.symbol}</span>
-            {createdAt !== undefined && <span>· {formatAge(createdAt)}</span>}
+            {createdAt !== undefined && <span>{formatAge(createdAt)}</span>}
           </span>
         </div>
         <PhaseBadge phase={launch.record.phase} />
@@ -24,7 +24,9 @@ export function LaunchCard({ launch, createdAt }: { launch: LaunchSummary; creat
       <div className="lcard-figures">
         <div>
           <span className="label">Market cap</span>
-          <span className="lcard-mcap">{formatEth(launch.marketCap, 3)} ETH</span>
+          <span className="lcard-mcap mono">
+            {formatEth(launch.marketCap, 3)} <span className="unit">ETH</span>
+          </span>
         </div>
         <Change bps={launch.changeBps} />
       </div>
@@ -43,7 +45,7 @@ export function LaunchCard({ launch, createdAt }: { launch: LaunchSummary; creat
         ) : (
           <>
             <div className="row-between small">
-              <span className="muted">Bonding curve</span>
+              <span className="muted">Curve</span>
               <span className="mono">{formatPercent(launch.progressBps, 0)}</span>
             </div>
             <Progress bps={launch.progressBps} thin label="Graduation progress" />
@@ -54,27 +56,30 @@ export function LaunchCard({ launch, createdAt }: { launch: LaunchSummary; creat
   );
 }
 
-/** The highest-valued launch, shown large at the top of the page. */
+/** The highest-valued launch, shown wide at the top of the page. */
 export function SpotlightCard({ launch, createdAt }: { launch: LaunchSummary; createdAt?: number }) {
   const listed = launch.record.phase === PHASE.Listed;
   return (
     <Link to={`/token/${launch.address}`} className="spotlight">
-      <div className="spotlight-tag">Spotlight</div>
-      <div className="spotlight-head">
-        <TokenAvatar logo={launch.logo} symbol={launch.symbol} size={64} rounded={16} />
-        <div className="lcard-names">
-          <span className="spotlight-name truncate">{launch.name}</span>
-          <span className="lcard-sub">
-            <span className="mono">${launch.symbol}</span>
-            <span>· by {shortAddress(launch.record.creator)}</span>
-            {createdAt !== undefined && <span>· {formatAge(createdAt)}</span>}
-          </span>
+      <div className="spotlight-id">
+        <span className="spotlight-tag">Spotlight</span>
+        <div className="spotlight-head">
+          <TokenAvatar logo={launch.logo} symbol={launch.symbol} size={56} rounded={12} />
+          <div className="lcard-names">
+            <span className="spotlight-name truncate">{launch.name}</span>
+            <span className="lcard-sub">
+              <span className="mono">${launch.symbol}</span>
+              <span>by {shortAddress(launch.record.creator)}</span>
+              {createdAt !== undefined && <span>{formatAge(createdAt)}</span>}
+            </span>
+          </div>
         </div>
       </div>
+
       <div className="spotlight-stats">
         <div>
           <span className="label">Market cap</span>
-          <span className="spotlight-figure">{formatEth(launch.marketCap, 3)} ETH</span>
+          <span className="spotlight-figure mono">{formatEth(launch.marketCap, 3)} ETH</span>
         </div>
         <div>
           <span className="label">Price</span>
@@ -87,20 +92,26 @@ export function SpotlightCard({ launch, createdAt }: { launch: LaunchSummary; cr
           </span>
         </div>
       </div>
-      {listed ? (
-        <div className="lcard-pool">Graduated · liquidity locked forever</div>
-      ) : (
-        <div>
-          <div className="row-between small">
-            <span className="muted">
-              {formatEth(launch.raised, 3)} / {formatEth(launch.record.graduationTarget, 3)} ETH raised
-            </span>
-            <span className="mono">{formatPercent(launch.progressBps, 0)}</span>
-          </div>
-          <Progress bps={launch.progressBps} label="Graduation progress" />
-        </div>
-      )}
-      <span className="spotlight-cta">Trade {launch.symbol} →</span>
+
+      <div className="spotlight-progress">
+        {listed ? (
+          <div className="lcard-pool">Graduated · liquidity locked forever</div>
+        ) : (
+          <>
+            <div className="row-between small">
+              <span className="muted">
+                {formatEth(launch.raised, 3)} of {formatEth(launch.record.graduationTarget, 3)} ETH
+              </span>
+              <span className="mono">{formatPercent(launch.progressBps, 0)}</span>
+            </div>
+            <Progress bps={launch.progressBps} label="Graduation progress" />
+          </>
+        )}
+        <span className="spotlight-cta">
+          Trade {launch.symbol}
+          <span aria-hidden>→</span>
+        </span>
+      </div>
     </Link>
   );
 }

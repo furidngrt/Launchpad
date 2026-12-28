@@ -95,7 +95,7 @@ function chartTheme() {
     down: cssVar("--down"),
     upSoft: cssVar("--up-volume"),
     downSoft: cssVar("--down-volume"),
-    line: cssVar("--accent"),
+    line: cssVar("--chart-line"),
   };
 }
 
@@ -132,11 +132,11 @@ export function PriceChart({ trades, loading, priceWad }: { trades: Trade[] | un
       layout: {
         background: { type: ColorType.Solid, color: t.background },
         textColor: t.text,
-        fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif",
+        fontFamily: "IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace",
         fontSize: 11,
         attributionLogo: true,
       },
-      grid: { vertLines: { color: t.grid }, horzLines: { color: t.grid } },
+      grid: { vertLines: { visible: false }, horzLines: { color: t.grid } },
       rightPriceScale: { borderColor: t.border, scaleMargins: { top: 0.12, bottom: 0.24 } },
       timeScale: { borderColor: t.border, timeVisible: true, secondsVisible: false, rightOffset: 4, barSpacing: 10 },
       crosshair: { mode: CrosshairMode.Normal },
@@ -196,11 +196,7 @@ export function PriceChart({ trades, loading, priceWad }: { trades: Trade[] | un
         <div className="chart-controls">
           <div className="pill-group" role="group" aria-label="Interval">
             {INTERVALS.map((option) => (
-              <button
-                key={option.label}
-                className={`pill-xs ${activeInterval === option.seconds ? "active" : ""}`}
-                onClick={() => setChosen(option.seconds)}
-              >
+              <button key={option.label} className={`pill-xs ${activeInterval === option.seconds ? "active" : ""}`} onClick={() => setChosen(option.seconds)}>
                 {option.label}
               </button>
             ))}
