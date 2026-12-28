@@ -1846,6 +1846,31 @@ a.spotlight:hover .spotlight-arrow {
   text-overflow: ellipsis;
 }
 
+/* beside the spotlight the figures read as a ledger, one per line */
+@media (min-width: 1000px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+  }
+
+  .stats > div {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 20px 28px;
+    border-left: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .stats > div + div {
+    border-top: 1px solid var(--border);
+  }
+
+  .stats dt {
+    padding-bottom: 4px;
+  }
+}
+
 @media (min-width: 640px) and (max-width: 999px) {
   .stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
