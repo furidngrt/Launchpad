@@ -94,10 +94,10 @@ export function Explore() {
                   and trading carries on right here.
                 </p>
                 <div className="band-actions">
-                  <Link to="/create" className="btn btn-light btn-lg">
+                  <Link to="/create" className="btn btn-primary btn-lg">
                     Launch a token
                   </Link>
-                  <Link to="/how-it-works" className="btn btn-outline-light btn-lg">
+                  <Link to="/how-it-works" className="btn btn-secondary btn-lg">
                     How it works
                   </Link>
                 </div>
@@ -117,7 +117,7 @@ export function Explore() {
                     <span className="spotlight-tag">Spotlight</span>
                     <CurveFigure progress={0.62} variant="hero" />
                     <p>The first launch on this network will appear here.</p>
-                    <Link to="/create" className="btn btn-light btn-sm">
+                    <Link to="/create" className="btn btn-primary btn-sm">
                       Be the first
                     </Link>
                   </div>

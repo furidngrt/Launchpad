@@ -1,11 +1,12 @@
 /*
  * Arrowpad interface.
  *
- * Identity: white sheets, near-black ink and one cobalt that carries the
- * brand. The bonding curve is the signature graphic and appears wherever a
- * launch does. Headlines and every figure are set in Space Grotesk, interface
- * text in Instrument Sans, addresses in IBM Plex Mono. Light is the default;
- * dark keeps the same structure with the cobalt band intact.
+ * Identity: white sheets, near-black ink and one muted slate blue used
+ * sparingly, for the curve, the logo's arrowhead and small marks. Actions are
+ * set in ink. The bonding curve is the signature graphic and appears wherever
+ * a launch does. Headlines and every figure are set in Space Grotesk,
+ * interface text in Instrument Sans, addresses in IBM Plex Mono. Light is the
+ * default; dark keeps the same structure.
  */
 :root {
   color-scheme: light;
@@ -20,12 +21,16 @@
   --text-2: #3c3c4a;
   --muted: #71717f;
   --faint: #b3b3bf;
-  --brand: #2a3cf5;
-  --brand-hover: #1f30e2;
-  --brand-text: #2232d8;
-  --brand-soft: #eef0ff;
-  --band: #2a3cf5;
-  --band-ink: #ffffff;
+  --brand: #43518a;
+  --brand-hover: #38457a;
+  --brand-text: #3b4880;
+  --brand-soft: #eff0f5;
+  --primary: #0b0b10;
+  --primary-hover: #26262f;
+  --primary-ink: #ffffff;
+  --band: #f6f6f8;
+  --band-line: rgba(11, 11, 16, 0.045);
+  --band-ink: #0b0b10;
   --footer: #0b0b10;
   --up: #0d8a54;
   --down: #d5392f;
@@ -33,18 +38,18 @@
   --down-soft: rgba(213, 57, 47, 0.09);
   --up-volume: rgba(13, 138, 84, 0.24);
   --down-volume: rgba(213, 57, 47, 0.22);
-  --blue: #2a3cf5;
-  --blue-soft: rgba(42, 60, 245, 0.09);
+  --blue: #43518a;
+  --blue-soft: rgba(67, 81, 138, 0.09);
   --amber: #a35a00;
   --amber-soft: rgba(163, 90, 0, 0.09);
-  --accent: #2a3cf5;
-  --chart-line: #2a3cf5;
+  --accent: #43518a;
+  --chart-line: #43518a;
   --grid: #f1f1f5;
   --overlay: rgba(11, 11, 16, 0.4);
   --shadow-1: 0 1px 2px rgba(11, 11, 30, 0.05);
   --shadow-2: 0 1px 2px rgba(11, 11, 30, 0.04), 0 12px 32px -12px rgba(11, 11, 30, 0.14);
   --shadow-pop: 0 2px 6px rgba(11, 11, 30, 0.06), 0 24px 60px -16px rgba(11, 11, 30, 0.28);
-  --ring: 0 0 0 3px rgba(42, 60, 245, 0.25);
+  --ring: 0 0 0 3px rgba(67, 81, 138, 0.22);
   --display: "Space Grotesk", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font: "Instrument Sans", ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -68,11 +73,16 @@
   --text-2: #c6c6d2;
   --muted: #8c8c9b;
   --faint: #545462;
-  --brand: #5465ff;
-  --brand-hover: #6a79ff;
-  --brand-text: #8d98ff;
-  --brand-soft: rgba(84, 101, 255, 0.14);
-  --band: #2333d9;
+  --brand: #8f9bc9;
+  --brand-hover: #a3add4;
+  --brand-text: #a9b2d8;
+  --brand-soft: rgba(143, 155, 201, 0.12);
+  --primary: #f1f1f6;
+  --primary-hover: #ffffff;
+  --primary-ink: #0b0b10;
+  --band: #0f0f15;
+  --band-line: rgba(255, 255, 255, 0.035);
+  --band-ink: #f1f1f6;
   --footer: #07070b;
   --up: #3dc488;
   --down: #f06b60;
@@ -80,18 +90,18 @@
   --down-soft: rgba(240, 107, 96, 0.12);
   --up-volume: rgba(61, 196, 136, 0.28);
   --down-volume: rgba(240, 107, 96, 0.28);
-  --blue: #7f8cff;
-  --blue-soft: rgba(127, 140, 255, 0.13);
+  --blue: #a9b2d8;
+  --blue-soft: rgba(143, 155, 201, 0.12);
   --amber: #e7a84f;
   --amber-soft: rgba(231, 168, 79, 0.12);
-  --accent: #5465ff;
-  --chart-line: #7f8cff;
+  --accent: #8f9bc9;
+  --chart-line: #a9b2d8;
   --grid: #191921;
   --overlay: rgba(0, 0, 0, 0.62);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -14px rgba(0, 0, 0, 0.7);
   --shadow-pop: 0 2px 8px rgba(0, 0, 0, 0.5), 0 26px 64px -16px rgba(0, 0, 0, 0.8);
-  --ring: 0 0 0 3px rgba(84, 101, 255, 0.35);
+  --ring: 0 0 0 3px rgba(143, 155, 201, 0.3);
 }
 
 @media (min-width: 720px) {
@@ -633,7 +643,7 @@ kbd {
 }
 
 .footer .logo-head {
-  stroke: #7d8aff;
+  stroke: #a9b2d8;
 }
 
 .footer .wordmark {
@@ -773,15 +783,16 @@ kbd {
 
 .btn-primary,
 .btn-accent {
-  background: var(--brand);
-  border-color: color-mix(in srgb, var(--brand) 80%, #000);
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(20, 30, 140, 0.25);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: 0 1px 2px rgba(11, 11, 16, 0.16);
 }
 
 .btn-primary:hover:not(:disabled),
 .btn-accent:hover:not(:disabled) {
-  background: var(--brand-hover);
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .btn-secondary {
@@ -1479,7 +1490,8 @@ kbd {
   position: relative;
   overflow: hidden;
   background-color: var(--band);
-  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(var(--band-line) 1px, transparent 1px), linear-gradient(90deg, var(--band-line) 1px, transparent 1px);
+  border-bottom: 1px solid var(--border);
   background-size: 56px 56px;
   background-position: -1px -1px;
   color: var(--band-ink);
@@ -1508,15 +1520,16 @@ kbd {
   height: 30px;
   padding: 0 13px 0 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-2);
   font-size: 13px;
   font-weight: 500;
 }
 
 .band-eyebrow .status-dot.live {
-  background: #7dffbd;
-  box-shadow: 0 0 0 3px rgba(125, 255, 189, 0.22);
+  background: var(--up);
+  box-shadow: 0 0 0 3px var(--up-soft);
 }
 
 .display {
@@ -1529,7 +1542,7 @@ kbd {
 
 .band-lede {
   max-width: 520px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--muted);
   font-size: 17px;
   line-height: 1.6;
   text-wrap: pretty;
@@ -1573,14 +1586,16 @@ kbd {
   padding: 20px;
   border-radius: 22px;
   background: var(--surface);
+  border: 1px solid var(--border);
   color: var(--text);
-  box-shadow: 0 2px 4px rgba(10, 15, 80, 0.12), 0 36px 72px -24px rgba(10, 15, 80, 0.55);
+  box-shadow: var(--shadow-2);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 a.spotlight:hover {
   transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(10, 15, 80, 0.12), 0 44px 80px -24px rgba(10, 15, 80, 0.6);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-pop);
 }
 
 .spotlight-empty {
@@ -1677,8 +1692,8 @@ a.spotlight:hover {
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: var(--brand);
-  color: #ffffff;
+  background: var(--primary-ink);
+  color: var(--primary);
   transition: transform 0.2s var(--ease);
 }
 
@@ -3028,26 +3043,11 @@ input[type="range"] {
 }
 
 .rewards {
-  background: var(--band);
-  border-color: var(--band);
-  color: #ffffff;
-}
-
-.rewards .stat-label,
-.rewards .muted {
-  color: rgba(255, 255, 255, 0.75);
+  background: var(--bg-soft);
 }
 
 .rewards .btn-primary {
   justify-self: start;
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0b0b10;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
-}
-
-.rewards .btn-primary:hover:not(:disabled) {
-  background: #eef0ff;
 }
 
 .hero-number {
