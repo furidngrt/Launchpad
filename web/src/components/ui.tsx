@@ -2,19 +2,20 @@ import { useState, type ReactNode } from "react";
 import { PHASE_LABEL } from "../lib/data";
 import { resolveMedia } from "../lib/format";
 
-/** The mark: a ramp drawn as the area under a bonding curve, with the token
- * leaving its top edge. It reads at 16px and needs no colour to work. */
+/** The Arrowpad mark: an arrow whose shaft is a bonding curve, leaving the
+ * pad it launched from. Ink with a brand-coloured head; reads at 16px. */
 export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="logo-mark">
-      <path className="logo-ramp" d="M3 28.5C13.5 28.5 21 23.5 24.5 11V28.5H3Z" />
-      <circle className="logo-dot" cx="27" cy="5" r="3.5" />
+      <path className="logo-pad" d="M4 27.5H14" />
+      <path className="logo-shaft" d="M7 23.5C15.5 23.5 21 18.5 24.6 9.2" />
+      <path className="logo-head" d="M19.7 11.4L24.9 8.4L26.9 14" />
     </svg>
   );
 }
 
 export function Wordmark() {
-  return <span className="wordmark">launchpad</span>;
+  return <span className="wordmark">arrowpad</span>;
 }
 
 /** Flat tile colours for tokens without an image: quiet, earthy, printed-ink tones. */

@@ -77,7 +77,7 @@ export function Token() {
           }
         >
           {missing
-            ? "This address was not created by this launchpad. Check that you have the right token."
+            ? "This address was not created on Arrowpad. Check that you have the right token."
             : "The network did not answer. Try again in a moment."}
         </EmptyState>
       </div>

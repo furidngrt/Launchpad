@@ -159,7 +159,7 @@ export function Explore() {
               {query ? `Results for “${params.get("q")}”` : "Launches"}
               {data && <span className="count-chip">{data.count}</span>}
             </h2>
-            <p className="block-sub">{query ? "Matching names, symbols and addresses." : "Every token created on this launchpad, live from the chain."}</p>
+            <p className="block-sub">{query ? "Matching names, symbols and addresses." : "Every token created on Arrowpad, live from the chain."}</p>
           </div>
         </div>
 

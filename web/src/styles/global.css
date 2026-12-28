@@ -1,5 +1,5 @@
 /*
- * Launchpad interface.
+ * Arrowpad interface.
  *
  * Identity: white sheets, near-black ink and one cobalt that carries the
  * brand. The bonding curve is the signature graphic and appears wherever a
@@ -327,12 +327,21 @@ img {
   overflow: visible;
 }
 
-.logo-ramp {
-  fill: var(--text);
+.logo-pad,
+.logo-shaft {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.logo-dot {
-  fill: var(--brand);
+.logo-head {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .wordmark {
@@ -618,12 +627,13 @@ kbd {
   border-top: 1px solid var(--border);
 }
 
-.footer .logo-ramp {
-  fill: #ffffff;
+.footer .logo-pad,
+.footer .logo-shaft {
+  stroke: #ffffff;
 }
 
-.footer .logo-dot {
-  fill: #6b79ff;
+.footer .logo-head {
+  stroke: #7d8aff;
 }
 
 .footer .wordmark {

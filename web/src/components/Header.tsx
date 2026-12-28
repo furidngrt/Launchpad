@@ -174,7 +174,7 @@ export function Header() {
   return (
     <header className={`nav ${scrolled || open ? "nav-raised" : ""}`}>
       <div className="container nav-inner">
-        <Link to="/" className="brand" aria-label="Launchpad home">
+        <Link to="/" className="brand" aria-label="Arrowpad home">
           <Logo size={26} />
           <Wordmark />
         </Link>
@@ -245,7 +245,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <Link to="/" className="brand" aria-label="Launchpad home">
+            <Link to="/" className="brand" aria-label="Arrowpad home">
               <Logo size={26} />
               <Wordmark />
             </Link>
