@@ -17,13 +17,14 @@ function shape(x: number): number {
   return (f(x) - f(0)) / (f(1) - f(0));
 }
 
-type Variant = "card" | "panel" | "hero";
+type Variant = "card" | "panel" | "hero" | "wide";
 
 const GEOMETRY: Record<Variant, { w: number; h: number; pad: [number, number, number, number]; stroke: number; dot: number }> = {
   // pad: top, right, bottom, left
   card: { w: 240, h: 52, pad: [6, 8, 4, 2], stroke: 1.5, dot: 3 },
   panel: { w: 320, h: 120, pad: [14, 14, 10, 4], stroke: 1.75, dot: 4 },
   hero: { w: 560, h: 250, pad: [26, 24, 18, 4], stroke: 2, dot: 5 },
+  wide: { w: 1080, h: 280, pad: [36, 24, 20, 4], stroke: 2.5, dot: 6 },
 };
 
 export function CurveFigure({

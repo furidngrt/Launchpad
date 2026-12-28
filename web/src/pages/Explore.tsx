@@ -155,10 +155,12 @@ export function Explore() {
       <section className="container section">
         <div className="block-head">
           <div>
-            <h2>{query ? `Results for “${params.get("q")}”` : "Launches"}</h2>
+            <h2>
+              {query ? `Results for “${params.get("q")}”` : "Launches"}
+              {data && <span className="count-chip">{data.count}</span>}
+            </h2>
             <p className="block-sub">{query ? "Matching names, symbols and addresses." : "Every token created on this launchpad, live from the chain."}</p>
           </div>
-          {data && <span className="count-chip">{data.count}</span>}
         </div>
 
         <div className="toolbar">

@@ -44,7 +44,7 @@ export function HowItWorks() {
       </div>
 
       <div className="panel journey">
-        <CurveFigure progress={0.55} variant="hero">
+        <CurveFigure progress={0.55} variant="wide">
           {(at) => (
             <>
               <span className="curve-label curve-label-start" style={at(0)}>

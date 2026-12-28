@@ -388,12 +388,12 @@ img {
   margin-left: 0;
 }
 
-.nav-launch {
+.nav-actions .nav-launch {
   display: none;
 }
 
 @media (min-width: 640px) {
-  .nav-launch {
+  .nav-actions .nav-launch {
     display: inline-flex;
   }
 }
@@ -612,6 +612,10 @@ kbd {
   color: #c9c9d4;
   padding: 56px 0 32px;
   font-size: 13.5px;
+}
+
+:root[data-theme="dark"] .footer {
+  border-top: 1px solid var(--border);
 }
 
 .footer .logo-ramp {
@@ -1084,7 +1088,8 @@ kbd {
 
 .curve-rest {
   fill: none;
-  stroke: var(--faint);
+  stroke: var(--brand);
+  stroke-opacity: 0.4;
   stroke-dasharray: 3 5;
   stroke-linecap: round;
 }
@@ -1430,6 +1435,12 @@ kbd {
   align-items: flex-start;
   gap: 12px;
   margin-bottom: 20px;
+}
+
+.block-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .block-sub {
@@ -2179,6 +2190,13 @@ a.row:hover {
 .mobile-trade {
   display: block;
   min-width: 0;
+}
+
+@media (min-width: 680px) and (max-width: 1079px) {
+  .token-side .sticky {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
 }
 
 .desktop-trade {
@@ -2957,6 +2975,14 @@ input[type="range"] {
   gap: 9px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+
+.summary .mono,
+.detail-list .mono,
+.kv .figure {
+  font-family: var(--display);
+  font-size: 1em;
+  letter-spacing: -0.01em;
 }
 
 .detail-list > div {
