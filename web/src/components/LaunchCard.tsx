@@ -7,13 +7,30 @@ import { Change, PhaseBadge, Progress, TokenAvatar } from "./ui";
 
 const progressOf = (launch: LaunchSummary) => launch.progressBps / 10_000;
 
-/** Card for the grid view: identity, valuation, and where it sits on its curve. */
+/**
+ * Card for the grid view. The top is a stage that shows where the launch sits
+ * on its curve; the strip underneath names it, like a label under an exhibit.
+ */
 export function LaunchCard({ launch, createdAt }: { launch: LaunchSummary; createdAt?: number }) {
   const listed = launch.record.phase === PHASE.Listed;
   return (
     <Link to={`/token/${launch.address}`} className="lcard">
-      <div className="lcard-head">
-        <TokenAvatar logo={launch.logo} symbol={launch.symbol} size={40} rounded={11} />
+      <div className="lcard-stage">
+        <div className="lcard-top">
+          <PhaseBadge phase={launch.record.phase} />
+          <Change bps={launch.changeBps} />
+        </div>
+        <div className="lcard-mcap figure">
+          {formatEth(launch.marketCap, 4)}
+          <span className="unit">ETH</span>
+        </div>
+        <div className="lcard-curve">
+          <CurveFigure progress={progressOf(launch)} listed={listed} variant="card" />
+        </div>
+      </div>
+
+      <div className="lcard-foot">
+        <TokenAvatar logo={launch.logo} symbol={launch.symbol} size={30} rounded={9} />
         <div className="lcard-names">
           <span className="lcard-name truncate">{launch.name}</span>
           <span className="lcard-sub">
@@ -21,26 +38,7 @@ export function LaunchCard({ launch, createdAt }: { launch: LaunchSummary; creat
             {createdAt !== undefined && <span>{formatAge(createdAt)}</span>}
           </span>
         </div>
-        <PhaseBadge phase={launch.record.phase} />
-      </div>
-
-      <div className="lcard-figures">
-        <div>
-          <span className="label">Market cap</span>
-          <span className="lcard-mcap figure">
-            {formatEth(launch.marketCap, 4)}
-            <span className="unit">ETH</span>
-          </span>
-        </div>
-        <Change bps={launch.changeBps} />
-      </div>
-
-      <div className="lcard-curve">
-        <CurveFigure progress={progressOf(launch)} listed={listed} variant="card" />
-        <div className="lcard-curve-meta">
-          <span>{listed ? "Liquidity locked" : "Bonding curve"}</span>
-          <span className="figure">{listed ? "Pool" : formatPercent(launch.progressBps, 0)}</span>
-        </div>
+        <span className="lcard-meta figure">{listed ? "Pool" : `${formatPercent(launch.progressBps, 0)} sold`}</span>
       </div>
     </Link>
   );

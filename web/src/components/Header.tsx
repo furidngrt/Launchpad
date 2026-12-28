@@ -20,7 +20,7 @@ function readTheme(): Theme {
 function setTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute("content", theme === "dark" ? "#0b0b10" : "#ffffff");
+  meta?.setAttribute("content", theme === "dark" ? "#0a0a0a" : "#fafafa");
   try {
     localStorage.setItem("theme", theme);
   } catch {
@@ -56,7 +56,7 @@ function ThemeSwitch() {
 
 /* ------------------------------------------------------------------ icons */
 
-function Icon({ d, size = 16 }: { d: string; size?: number }) {
+export function Icon({ d, size = 16 }: { d: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className="icon">
       <path d={d} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -64,7 +64,8 @@ function Icon({ d, size = 16 }: { d: string; size?: number }) {
   );
 }
 
-const ICONS = {
+export const ICONS = {
+  arrow: "M5 12h14M13 6l6 6-6 6",
   tokens: "M4 19.5h16M6.5 16V11M11 16V6.5M15.5 16v-3.5M20 16V8.5",
   portfolio: "M4 8.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-10ZM8.5 8.5V6A1.5 1.5 0 0 1 10 4.5h4A1.5 1.5 0 0 1 15.5 6v2.5M4 13h16",
   guide: "M5 4.5h10.5L19 8v11.5H5v-15ZM15 4.5V8.5h4M8.5 12.5h7M8.5 16h5",
@@ -279,6 +280,9 @@ export function Footer() {
           </p>
           <span>Charts by TradingView Lightweight Charts</span>
         </div>
+      </div>
+      <div className="footer-mark" aria-hidden>
+        arrowpad
       </div>
     </footer>
   );

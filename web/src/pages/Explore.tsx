@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { LaunchCard, LaunchRow, SpotlightCard } from "../components/LaunchCard";
 import { CurveFigure } from "../components/Curve";
 import { EmptyState, Skeleton } from "../components/ui";
+import { ICONS, Icon } from "../components/Header";
 import { chain } from "../config/wagmi";
 import { PHASE, useLaunchTimes, useLaunches, type LaunchSummary } from "../lib/data";
 import { formatEth } from "../lib/format";
@@ -81,52 +82,61 @@ export function Explore() {
     <div className="explore">
       {!query && (
         <>
-          <section className="band">
-            <div className="container band-inner">
-              <div className="band-copy">
-                <span className="band-eyebrow">
-                  <span className="status-dot live" aria-hidden />
-                  Live on {chain.name}
-                </span>
-                <h1 className="display">Launch on a curve. Graduate into liquidity that never leaves.</h1>
-                <p className="band-lede">
-                  Every token starts with its whole supply on a bonding curve. When the curve fills, it moves into a pool whose liquidity is locked for good,
-                  and trading carries on right here.
-                </p>
-                <div className="band-actions">
-                  <Link to="/create" className="btn btn-primary btn-lg">
-                    Launch a token
-                  </Link>
-                  <Link to="/how-it-works" className="btn btn-secondary btn-lg">
-                    How it works
-                  </Link>
-                </div>
-              </div>
-
-              <div className="band-figure">
-                {isLoading ? (
-                  <div className="spotlight spotlight-loading">
-                    <Skeleton height={40} width="55%" radius={10} />
-                    <Skeleton height={180} radius={12} />
-                    <Skeleton height={36} radius={10} />
-                  </div>
-                ) : spotlight ? (
-                  <SpotlightCard launch={spotlight} createdAt={created(spotlight)} />
-                ) : (
-                  <div className="spotlight spotlight-empty">
-                    <span className="spotlight-tag">Spotlight</span>
-                    <CurveFigure progress={0.62} variant="hero" />
-                    <p>The first launch on this network will appear here.</p>
-                    <Link to="/create" className="btn btn-primary btn-sm">
-                      Be the first
-                    </Link>
-                  </div>
-                )}
-              </div>
+          <section className="container hero">
+            <Link to="/how-it-works" className="hero-chip">
+              <span className="hero-chip-tag">
+                <span className="status-dot live" aria-hidden />
+                Live
+              </span>
+              <span>Fair launches on {chain.name}</span>
+              <Icon d={ICONS.arrow} size={13} />
+            </Link>
+            <h1 className="display">
+              Launch on a curve.
+              <span className="soft"> Graduate into liquidity that never leaves.</span>
+            </h1>
+            <p className="lede">
+              Every token starts with its whole supply on a bonding curve. When the curve fills, it moves into a pool whose liquidity is locked for good.
+            </p>
+            <div className="hero-actions">
+              <Link to="/create" className="btn btn-primary btn-lg">
+                Launch a token
+              </Link>
+              <Link to="/how-it-works" className="btn btn-soft btn-lg">
+                How it works
+                <Icon d={ICONS.arrow} size={14} />
+              </Link>
             </div>
+            <ul className="hero-facts" aria-label="Guarantees">
+              <li>Fixed supply</li>
+              <li>No owner keys</li>
+              <li>Fees in ETH</li>
+              <li>Liquidity locked forever</li>
+            </ul>
           </section>
 
-          <section className="container stats-wrap">
+          <section className="container showcase">
+            <div className="showcase-frame">
+              {isLoading ? (
+                <div className="spotlight spotlight-loading">
+                  <Skeleton height={40} width="55%" radius={10} />
+                  <Skeleton height={180} radius={12} />
+                  <Skeleton height={36} radius={10} />
+                </div>
+              ) : spotlight ? (
+                <SpotlightCard launch={spotlight} createdAt={created(spotlight)} />
+              ) : (
+                <div className="spotlight spotlight-empty">
+                  <span className="spotlight-tag">Spotlight</span>
+                  <CurveFigure progress={0.62} variant="hero" />
+                  <p>The first launch on this network will appear here.</p>
+                  <Link to="/create" className="btn btn-primary btn-sm">
+                    Be the first
+                  </Link>
+                </div>
+              )}
+            </div>
+
             <dl className="stats">
               <div>
                 <dt>Launches</dt>
@@ -152,14 +162,15 @@ export function Explore() {
         </>
       )}
 
-      <section className="container section">
+      <section className={`container section ${query ? "" : "section-ruled"}`}>
         <div className="block-head">
           <div>
             <h2>
-              {query ? `Results for “${params.get("q")}”` : "Launches"}
+              {query ? `Results for “${params.get("q")}”` : "Launches."}
+              {!query && <span className="soft">Live from the chain.</span>}
               {data && <span className="count-chip">{data.count}</span>}
             </h2>
-            <p className="block-sub">{query ? "Matching names, symbols and addresses." : "Every token created on Arrowpad, live from the chain."}</p>
+            <p className="block-sub">{query ? "Matching names, symbols and addresses." : "Every token created on Arrowpad, newest trades first in."}</p>
           </div>
         </div>
 
@@ -185,15 +196,18 @@ export function Explore() {
           <div className="cards">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="lcard">
-                <div className="lcard-head">
-                  <Skeleton height={44} width={44} radius={12} />
+                <div className="lcard-stage">
+                  <Skeleton height={22} width="40%" radius={999} />
+                  <Skeleton height={30} width="60%" />
+                  <Skeleton height={52} radius={10} />
+                </div>
+                <div className="lcard-foot">
+                  <Skeleton height={30} width={30} radius={9} />
                   <div className="lcard-names">
                     <Skeleton width="70%" height={12} />
                     <Skeleton width="40%" height={10} />
                   </div>
                 </div>
-                <Skeleton height={34} width="60%" />
-                <Skeleton height={6} />
               </div>
             ))}
           </div>
