@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { chain } from "../config/wagmi";
 import { deployment } from "../generated/contracts";
 import { useBlockNumber } from "../lib/data";
 import { ConnectButton } from "./ConnectButton";
-import { Logo } from "./ui";
+import { Logo, Wordmark } from "./ui";
 
 /* ------------------------------------------------------------------ theme */
 
@@ -20,7 +20,7 @@ function readTheme(): Theme {
 function setTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute("content", theme === "dark" ? "#0c0c0d" : "#fafafa");
+  meta?.setAttribute("content", theme === "dark" ? "#0b0b10" : "#ffffff");
   try {
     localStorage.setItem("theme", theme);
   } catch {
@@ -72,7 +72,6 @@ const ICONS = {
   search: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM20 20l-4.5-4.5",
   menu: "M4 7.5h16M4 12h16M4 16.5h16",
   close: "M6 6l12 12M18 6 6 18",
-  external: "M14 5h5v5M19 5l-8 8M17 13.5V19H5V7h5.5",
 };
 
 /* ------------------------------------------------------------------ search */
@@ -128,85 +127,29 @@ function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?
 
 /* ------------------------------------------------------------------ shared */
 
-function NavItem({ to, icon, children, end = false }: { to: string; icon: string; children: ReactNode; end?: boolean }) {
-  return (
-    <NavLink to={to} end={end} className={({ isActive }) => `side-link ${isActive ? "active" : ""}`}>
-      <Icon d={icon} />
-      <span>{children}</span>
-    </NavLink>
-  );
-}
-
 function NetworkStatus() {
   const { data: block } = useBlockNumber();
   return (
     <div className="network">
-      <div className="network-row">
-        <span className={`status-dot ${block ? "live" : ""}`} aria-hidden />
-        <span>{chain.name}</span>
-        <span className="network-block mono">{block ? `#${block.toLocaleString("en-US")}` : "connecting…"}</span>
-      </div>
-      <a className="network-link" href={`${deployment.explorer}/address/${deployment.contracts.LaunchFactory}#code`} target="_blank" rel="noreferrer">
-        Verified contracts
-        <Icon d={ICONS.external} size={13} />
-      </a>
+      <span className={`status-dot ${block ? "live" : ""}`} aria-hidden />
+      <span>{chain.name}</span>
+      <span className="network-block">{block ? `#${block.toLocaleString("en-US")}` : "connecting…"}</span>
     </div>
   );
 }
 
-function pageTitle(pathname: string): string {
-  if (pathname.startsWith("/token/")) return "Token";
-  if (pathname.startsWith("/create")) return "Create";
-  if (pathname.startsWith("/portfolio")) return "Portfolio";
-  if (pathname.startsWith("/how-it-works")) return "How it works";
-  return "Tokens";
-}
+const LINKS: { to: string; label: string; end?: boolean }[] = [
+  { to: "/", label: "Explore", end: true },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/how-it-works", label: "How it works" },
+];
 
-/* ------------------------------------------------------------------ sidebar */
-
-/** Desktop navigation rail. Hidden below the tablet breakpoint, where the top
- * bar takes over with a menu sheet. */
-export function Sidebar() {
-  return (
-    <aside className="sidebar" aria-label="Site">
-      <Link to="/" className="brand" aria-label="Launchpad home">
-        <Logo size={28} />
-        <span className="brand-name">Launchpad</span>
-      </Link>
-
-      <p className="sidebar-intro">Fair token launches on a bonding curve, graduating into liquidity that stays locked.</p>
-
-      <nav className="side-nav" aria-label="Main">
-        <span className="side-heading">Browse</span>
-        <NavItem to="/" end icon={ICONS.tokens}>
-          Tokens
-        </NavItem>
-        <NavItem to="/portfolio" icon={ICONS.portfolio}>
-          Portfolio
-        </NavItem>
-        <NavItem to="/how-it-works" icon={ICONS.guide}>
-          How it works
-        </NavItem>
-
-        <span className="side-heading">Create</span>
-        <NavItem to="/create" icon={ICONS.launch}>
-          Launch a token
-        </NavItem>
-      </nav>
-
-      <div className="sidebar-foot">
-        <NetworkStatus />
-        <ThemeSwitch />
-      </div>
-    </aside>
-  );
-}
-
-/* ------------------------------------------------------------------ top bar */
+/* ------------------------------------------------------------------ nav bar */
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -214,60 +157,78 @@ export function Header() {
     setSearching(false);
   }, [location.pathname, location.search]);
 
-  return (
-    <header className="topbar">
-      <div className="topbar-inner">
-        <div className="topbar-left">
-          <Link to="/" className="brand only-mobile" aria-label="Launchpad home">
-            <Logo size={26} />
-            <span className="brand-name">Launchpad</span>
-          </Link>
-          <span className="topbar-title only-desktop">{pageTitle(location.pathname)}</span>
-        </div>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-        <div className="topbar-search">
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header className={`nav ${scrolled || open ? "nav-raised" : ""}`}>
+      <div className="container nav-inner">
+        <Link to="/" className="brand" aria-label="Launchpad home">
+          <Logo size={26} />
+          <Wordmark />
+        </Link>
+
+        <nav className="nav-links" aria-label="Main">
+          {LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="nav-search">
           <SearchBox />
         </div>
 
-        <div className="topbar-actions">
-          <button className="icon-button only-mobile" onClick={() => setSearching((v) => !v)} aria-label="Search">
+        <div className="nav-actions">
+          <button className="icon-button nav-search-toggle" onClick={() => setSearching((v) => !v)} aria-label="Search" aria-expanded={searching}>
             <Icon d={ICONS.search} size={17} />
           </button>
-          <Link to="/create" className="btn btn-secondary btn-sm only-desktop">
-            Launch a token
+          <Link to="/create" className="btn btn-accent btn-sm nav-launch">
+            <Icon d={ICONS.launch} size={14} />
+            Launch
           </Link>
           <ConnectButton compact />
-          <button className="icon-button only-mobile" onClick={() => setOpen((v) => !v)} aria-label="Menu" aria-expanded={open}>
+          <button className="icon-button nav-menu-toggle" onClick={() => setOpen((v) => !v)} aria-label="Menu" aria-expanded={open}>
             <Icon d={open ? ICONS.close : ICONS.menu} size={17} />
           </button>
         </div>
       </div>
 
       {searching && (
-        <div className="mobile-search only-mobile">
+        <div className="container nav-drawer-search">
           <SearchBox autoFocus onDone={() => setSearching(false)} />
         </div>
       )}
 
       {open && (
-        <div className="mobile-sheet only-mobile">
-          <nav className="side-nav" aria-label="Main">
-            <NavItem to="/" end icon={ICONS.tokens}>
-              Tokens
-            </NavItem>
-            <NavItem to="/portfolio" icon={ICONS.portfolio}>
-              Portfolio
-            </NavItem>
-            <NavItem to="/how-it-works" icon={ICONS.guide}>
-              How it works
-            </NavItem>
-          </nav>
-          <Link to="/create" className="btn btn-primary btn-block">
-            Launch a token
-          </Link>
-          <div className="sheet-foot">
-            <NetworkStatus />
-            <ThemeSwitch />
+        <div className="nav-sheet">
+          <div className="container nav-sheet-inner">
+            <nav className="sheet-links" aria-label="Main">
+              {LINKS.map((link) => (
+                <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => `sheet-link ${isActive ? "active" : ""}`}>
+                  {link.label}
+                </NavLink>
+              ))}
+              <NavLink to="/create" className={({ isActive }) => `sheet-link ${isActive ? "active" : ""}`}>
+                Launch a token
+              </NavLink>
+            </nav>
+            <div className="sheet-foot">
+              <NetworkStatus />
+              <ThemeSwitch />
+            </div>
           </div>
         </div>
       )}
@@ -278,19 +239,45 @@ export function Header() {
 /* ------------------------------------------------------------------ footer */
 
 export function Footer() {
+  const contracts = `${deployment.explorer}/address/${deployment.contracts.LaunchFactory}#code`;
   return (
     <footer className="footer">
-      <div className="container footer-inner">
-        <p className="footer-legal">
-          Unaudited software on a test network. Launch tokens are volatile and can lose all their value. Names and symbols are not verified; the token address
-          is the only identifier that cannot be copied.
-        </p>
-        <div className="footer-links">
-          <Link to="/how-it-works">How it works</Link>
-          <a href={`${deployment.explorer}/address/${deployment.contracts.LaunchFactory}#code`} target="_blank" rel="noreferrer">
-            Contracts
-          </a>
-          <span className="muted">Charts by TradingView Lightweight Charts</span>
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <Link to="/" className="brand" aria-label="Launchpad home">
+              <Logo size={26} />
+              <Wordmark />
+            </Link>
+            <p>Fair token launches on a bonding curve. Every graduate trades in a pool whose liquidity is locked for good.</p>
+          </div>
+          <div className="footer-cols">
+            <div className="footer-col">
+              <span className="footer-head">Product</span>
+              <Link to="/">Explore</Link>
+              <Link to="/create">Launch a token</Link>
+              <Link to="/portfolio">Portfolio</Link>
+            </div>
+            <div className="footer-col">
+              <span className="footer-head">Protocol</span>
+              <Link to="/how-it-works">How it works</Link>
+              <a href={contracts} target="_blank" rel="noreferrer">
+                Verified contracts
+              </a>
+            </div>
+            <div className="footer-col">
+              <span className="footer-head">Network</span>
+              <NetworkStatus />
+              <ThemeSwitch />
+            </div>
+          </div>
+        </div>
+        <div className="footer-legal">
+          <p>
+            Unaudited software on a test network. Launch tokens are volatile and can lose all their value. Names and symbols are not verified; the token address
+            is the only identifier that cannot be copied.
+          </p>
+          <span>Charts by TradingView Lightweight Charts</span>
         </div>
       </div>
     </footer>

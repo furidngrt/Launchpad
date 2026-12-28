@@ -2,14 +2,19 @@ import { useState, type ReactNode } from "react";
 import { PHASE_LABEL } from "../lib/data";
 import { resolveMedia } from "../lib/format";
 
-export function Logo({ size = 26 }: { size?: number }) {
+/** The mark: a ramp drawn as the area under a bonding curve, with the token
+ * leaving its top edge. It reads at 16px and needs no colour to work. */
+export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="logo-mark">
-      <rect width="32" height="32" rx="7" className="logo-bg" />
-      <path d="M8 23.5c7 0 11-3.5 15.5-14" className="logo-stroke" />
-      <circle cx="23.5" cy="9.5" r="2.6" className="logo-dot" />
+      <path className="logo-ramp" d="M3 28.5C13.5 28.5 21 23.5 24.5 11V28.5H3Z" />
+      <circle className="logo-dot" cx="27" cy="5" r="3.5" />
     </svg>
   );
+}
+
+export function Wordmark() {
+  return <span className="wordmark">launchpad</span>;
 }
 
 /** Flat tile colours for tokens without an image: quiet, earthy, printed-ink tones. */

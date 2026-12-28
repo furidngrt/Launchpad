@@ -5,6 +5,7 @@ import { decodeEventLog, parseEther, toHex, zeroAddress, type Address } from "vi
 import { useQuery } from "@tanstack/react-query";
 
 import { ConnectButton } from "../components/ConnectButton";
+import { CurveFigure } from "../components/Curve";
 import { Skeleton, TokenAvatar } from "../components/ui";
 import { chain, reader } from "../config/wagmi";
 import { abis, deployment } from "../generated/contracts";
@@ -51,7 +52,8 @@ export function Create() {
   const { data: canLaunch } = useQuery({
     queryKey: ["canLaunch", address],
     enabled: !!address,
-    queryFn: () => reader.readContract({ address: C.LaunchFactory, abi: abis.LaunchFactory, functionName: "canLaunch", args: [address as Address] }) as Promise<boolean>,
+    queryFn: () =>
+      reader.readContract({ address: C.LaunchFactory, abi: abis.LaunchFactory, functionName: "canLaunch", args: [address as Address] }) as Promise<boolean>,
   });
 
   const configs = protocol?.configs.filter((c) => c.enabled) ?? [];
@@ -75,11 +77,19 @@ export function Create() {
   const errors: string[] = [];
   if (!name.trim()) errors.push("Give the token a name.");
   if (!symbol.trim()) errors.push("Give the token a symbol.");
-  if (name.length > LIMITS.name || symbol.length > LIMITS.symbol || logo.length > LIMITS.logo || description.length > LIMITS.description || website.length > LIMITS.link || social.length > LIMITS.link) {
+  if (
+    name.length > LIMITS.name ||
+    symbol.length > LIMITS.symbol ||
+    logo.length > LIMITS.logo ||
+    description.length > LIMITS.description ||
+    website.length > LIMITS.link ||
+    social.length > LIMITS.link
+  ) {
     errors.push("One of the fields is too long.");
   }
   if (devBuyWei < 0n) errors.push("The opening buy is not a valid amount.");
-  if (maxDevBuy !== undefined && devBuyWei > maxDevBuy) errors.push(`The opening buy can be at most ${formatEth(maxDevBuy, 4)} ETH while the opening window is open.`);
+  if (maxDevBuy !== undefined && devBuyWei > maxDevBuy)
+    errors.push(`The opening buy can be at most ${formatEth(maxDevBuy, 4)} ETH while the opening window is open.`);
   if (balance && total > balance.value) errors.push("Your balance does not cover the launch fee and opening buy.");
 
   const ready = isConnected && chainId === chain.id && canLaunch !== false && errors.length === 0 && !!selected;
@@ -163,14 +173,25 @@ export function Create() {
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Northwind" maxLength={LIMITS.name} />
               </Field>
               <Field label="Symbol" count={symbol.length} max={LIMITS.symbol}>
-                <input value={symbol} onChange={(e) => setSymbol(e.target.value.toUpperCase().replace(/\s/g, ""))} placeholder="NWD" maxLength={LIMITS.symbol} />
+                <input
+                  value={symbol}
+                  onChange={(e) => setSymbol(e.target.value.toUpperCase().replace(/\s/g, ""))}
+                  placeholder="NWD"
+                  maxLength={LIMITS.symbol}
+                />
               </Field>
             </div>
             <Field label="Image URL" hint="https:// or ipfs:// link to a square image" count={logo.length} max={LIMITS.logo}>
               <input value={logo} onChange={(e) => setLogo(e.target.value)} placeholder="ipfs://…" maxLength={LIMITS.logo} />
             </Field>
             <Field label="Description" count={description.length} max={LIMITS.description}>
-              <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} placeholder="What is this token about?" maxLength={LIMITS.description} />
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={4}
+                placeholder="What is this token about?"
+                maxLength={LIMITS.description}
+              />
             </Field>
             <div className="field-row">
               <Field label="Website" count={website.length} max={LIMITS.link}>
@@ -234,7 +255,8 @@ export function Create() {
                 aria-label="Creator fee"
               />
               <span className="field-hint">
-                Charged on every curve trade on top of the {selected ? formatPercent(selected.tradeFeeBps) : "1%"} trade fee and paid to you in full. Fixed once the token launches.
+                Charged on every curve trade on top of the {selected ? formatPercent(selected.tradeFeeBps) : "1%"} trade fee and paid to you in full. Fixed once
+                the token launches.
               </span>
             </div>
 
@@ -266,7 +288,8 @@ export function Create() {
             </Field>
             {expectedTokens > 0n && (
               <p className="field-hint">
-                About {formatCompact(expectedTokens)} {symbol || "tokens"}, {selected ? formatPercent(Number((expectedTokens * 10_000n) / selected.supply), 2) : ""} of supply.
+                About {formatCompact(expectedTokens)} {symbol || "tokens"},{" "}
+                {selected ? formatPercent(Number((expectedTokens * 10_000n) / selected.supply), 2) : ""} of supply.
               </p>
             )}
           </div>
@@ -301,7 +324,9 @@ export function Create() {
                 {busy ? "Launching…" : "Launch token"}
               </button>
             )}
-            <p className="field-hint">The terms you see are pinned: if they change before your transaction lands, it reverts instead of launching on different terms.</p>
+            <p className="field-hint">
+              The terms you see are pinned: if they change before your transaction lands, it reverts instead of launching on different terms.
+            </p>
           </div>
         </form>
 
@@ -327,6 +352,7 @@ export function Create() {
                   <span className="stat-value-sm">{selected ? `${formatEth(selected.graduationValuation, 3)} ETH` : "—"}</span>
                 </div>
               </div>
+              <CurveFigure progress={0} variant="card" />
               <div className="detail-list">
                 <div>
                   <span className="muted">Total cost to traders</span>
@@ -354,7 +380,11 @@ function Field({ label, hint, count, max, children }: { label: string; hint?: st
     <label className="field">
       <div className="row-between">
         <span className="field-label">{label}</span>
-        {max !== undefined && <span className={`counter ${count !== undefined && count > max * 0.9 ? "warn" : ""}`}>{count}/{max}</span>}
+        {max !== undefined && (
+          <span className={`counter ${count !== undefined && count > max * 0.9 ? "warn" : ""}`}>
+            {count}/{max}
+          </span>
+        )}
       </div>
       {children}
       {hint && <span className="field-hint">{hint}</span>}

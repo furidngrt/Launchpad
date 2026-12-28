@@ -34,11 +34,7 @@ export function Portfolio() {
       <div className="portfolio-grid">
         <div className="card rewards">
           <span className="stat-label">Claimable rewards</span>
-          {isLoading || !data ? (
-            <Skeleton height={36} width="50%" />
-          ) : (
-            <span className="hero-number">{formatEth(data.escrow, 6)} ETH</span>
-          )}
+          {isLoading || !data ? <Skeleton height={36} width="50%" /> : <span className="hero-number">{formatEth(data.escrow, 6)} ETH</span>}
           <p className="muted small">Creator fees and protocol payouts are credited here and wait until you withdraw them.</p>
           <button
             className="btn btn-primary"

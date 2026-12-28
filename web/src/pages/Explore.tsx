@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { LaunchCard, LaunchRow, SpotlightCard } from "../components/LaunchCard";
+import { CurveFigure } from "../components/Curve";
 import { EmptyState, Skeleton } from "../components/ui";
 import { chain } from "../config/wagmi";
 import { PHASE, useLaunchTimes, useLaunches, type LaunchSummary } from "../lib/data";
@@ -80,28 +81,53 @@ export function Explore() {
     <div className="explore">
       {!query && (
         <>
-          <section className="container intro">
-            <span className="eyebrow">
-              <span className="status-dot live" aria-hidden />
-              Live on {chain.name}
-            </span>
-            <h1 className="display">Fair launches that graduate into liquidity nobody can pull.</h1>
-            <p className="intro-lede">
-              Every token starts on a bonding curve with its whole supply. When the curve fills, it moves into a pool whose liquidity is locked forever, and you
-              keep trading it right here.
-            </p>
-            <div className="hero-actions">
-              <Link to="/create" className="btn btn-primary">
-                Launch a token
-              </Link>
-              <Link to="/how-it-works" className="btn btn-secondary">
-                How it works
-              </Link>
+          <section className="band">
+            <div className="container band-inner">
+              <div className="band-copy">
+                <span className="band-eyebrow">
+                  <span className="status-dot live" aria-hidden />
+                  Live on {chain.name}
+                </span>
+                <h1 className="display">Launch on a curve. Graduate into liquidity that never leaves.</h1>
+                <p className="band-lede">
+                  Every token starts with its whole supply on a bonding curve. When the curve fills, it moves into a pool whose liquidity is locked for good,
+                  and trading carries on right here.
+                </p>
+                <div className="band-actions">
+                  <Link to="/create" className="btn btn-light btn-lg">
+                    Launch a token
+                  </Link>
+                  <Link to="/how-it-works" className="btn btn-outline-light btn-lg">
+                    How it works
+                  </Link>
+                </div>
+              </div>
+
+              <div className="band-figure">
+                {isLoading ? (
+                  <div className="spotlight spotlight-loading">
+                    <Skeleton height={40} width="55%" radius={10} />
+                    <Skeleton height={180} radius={12} />
+                    <Skeleton height={36} radius={10} />
+                  </div>
+                ) : spotlight ? (
+                  <SpotlightCard launch={spotlight} createdAt={created(spotlight)} />
+                ) : (
+                  <div className="spotlight spotlight-empty">
+                    <span className="spotlight-tag">Spotlight</span>
+                    <CurveFigure progress={0.62} variant="hero" />
+                    <p>The first launch on this network will appear here.</p>
+                    <Link to="/create" className="btn btn-light btn-sm">
+                      Be the first
+                    </Link>
+                  </div>
+                )}
+              </div>
             </div>
           </section>
 
-          <section className="container">
-            <dl className="ledger">
+          <section className="container stats-wrap">
+            <dl className="stats">
               <div>
                 <dt>Launches</dt>
                 <dd>{isLoading ? "—" : stats.total}</dd>
@@ -115,41 +141,24 @@ export function Explore() {
                 <dd>{isLoading ? "—" : stats.graduated}</dd>
               </div>
               <div>
-                <dt>Raised</dt>
+                <dt>Raised in total</dt>
                 <dd>
-                  {isLoading ? "—" : formatEth(stats.raised, 3)}
+                  {isLoading ? "—" : formatEth(stats.raised, 4)}
                   {!isLoading && <span className="unit">ETH</span>}
                 </dd>
               </div>
             </dl>
-          </section>
-
-          <section className="container section">
-            {isLoading ? (
-              <div className="spotlight">
-                <Skeleton height={56} width={56} radius={12} />
-                <Skeleton width="60%" />
-                <Skeleton height={8} />
-              </div>
-            ) : spotlight ? (
-              <SpotlightCard launch={spotlight} createdAt={created(spotlight)} />
-            ) : (
-              <div className="spotlight spotlight-empty">
-                <span className="spotlight-tag">Spotlight</span>
-                <p className="muted">The first launch on this network will appear here.</p>
-                <Link to="/create" className="btn btn-primary btn-sm">
-                  Be the first
-                </Link>
-              </div>
-            )}
           </section>
         </>
       )}
 
       <section className="container section">
         <div className="block-head">
-          <h2>{query ? `Results for “${params.get("q")}”` : "All launches"}</h2>
-          {data && <span className="block-count mono">{data.count}</span>}
+          <div>
+            <h2>{query ? `Results for “${params.get("q")}”` : "Launches"}</h2>
+            <p className="block-sub">{query ? "Matching names, symbols and addresses." : "Every token created on this launchpad, live from the chain."}</p>
+          </div>
+          {data && <span className="count-chip">{data.count}</span>}
         </div>
 
         <div className="toolbar">

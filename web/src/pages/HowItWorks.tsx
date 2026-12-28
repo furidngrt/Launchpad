@@ -1,13 +1,23 @@
 import { Link } from "react-router-dom";
 
+import { CurveFigure } from "../components/Curve";
 import { deployment } from "../generated/contracts";
 import { useProtocol } from "../lib/data";
 import { formatEth, shortAddress } from "../lib/format";
 
 const STEPS = [
-  ["Create", "Name the token and pick its terms. The entire supply is minted to its own bonding curve. Nobody, the creator included, holds a bag before trading opens."],
-  ["Trade the curve", "Anyone can buy and sell at any time. The price rises as people buy and falls as they sell. Fees are always paid in ETH, never in the token."],
-  ["Graduate", "When the curve sells out it closes, and what it collected seeds a Uniswap pool at exactly the price the curve finished at, even if someone prepared that pool first."],
+  [
+    "Create",
+    "Name the token and pick its terms. The entire supply is minted to its own bonding curve. Nobody, the creator included, holds a bag before trading opens.",
+  ],
+  [
+    "Trade the curve",
+    "Anyone can buy and sell at any time. The price rises as people buy and falls as they sell. Fees are always paid in ETH, never in the token.",
+  ],
+  [
+    "Graduate",
+    "When the curve sells out it closes, and what it collected seeds a Uniswap pool at exactly the price the curve finished at, even if someone prepared that pool first.",
+  ],
   ["Locked forever", "The pool position goes to a contract with no function that could release it. Trading carries on in the pool like any other token."],
 ];
 
@@ -31,6 +41,24 @@ export function HowItWorks() {
       <div className="page-head">
         <h1>How it works</h1>
         <p className="muted">Four steps, the same for every launch. Nobody can change them halfway through.</p>
+      </div>
+
+      <div className="panel journey">
+        <CurveFigure progress={0.55} variant="hero">
+          {(at) => (
+            <>
+              <span className="curve-label curve-label-start" style={at(0)}>
+                Create
+              </span>
+              <span className="curve-label curve-label-now" style={at(0.55)}>
+                Trade the curve
+              </span>
+              <span className="curve-label curve-label-end" style={at(1)}>
+                Graduate · locked forever
+              </span>
+            </>
+          )}
+        </CurveFigure>
       </div>
 
       <div className="steps">

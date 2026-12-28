@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from "react-router-dom";
 
-import { Footer, Header, Sidebar } from "./components/Header";
+import { Footer, Header } from "./components/Header";
 import { EmptyState } from "./components/ui";
 import { Create } from "./pages/Create";
 import { Explore } from "./pages/Explore";
@@ -10,9 +10,8 @@ import { Token } from "./pages/Token";
 
 export function App() {
   return (
-    <div className="shell">
-      <Sidebar />
-      <div className="shell-main">
+    <div className="app">
+      <div className="app-main">
         <Header />
         <main className="main">
           <Routes>

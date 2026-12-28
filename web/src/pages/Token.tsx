@@ -3,9 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { useAccount } from "wagmi";
 import { isAddress, type Address } from "viem";
 
+import { CurveFigure } from "../components/Curve";
 import { PriceChart } from "../components/PriceChart";
 import { TradePanel } from "../components/TradePanel";
-import { Change, CopyButton, EmptyState, PhaseBadge, Progress, Skeleton, TokenAvatar } from "../components/ui";
+import { Change, CopyButton, EmptyState, PhaseBadge, Skeleton, TokenAvatar } from "../components/ui";
 import { abis, deployment } from "../generated/contracts";
 import { PHASE, useLaunch, useLaunchTimes, useTrades } from "../lib/data";
 import { formatAge, formatCompact, formatEth, formatPercent, formatPrice, safeLink, shortAddress, timeAgo } from "../lib/format";
@@ -31,7 +32,14 @@ export function Token() {
   if (!token) {
     return (
       <div className="container page">
-        <EmptyState title="That is not a token address" action={<Link to="/" className="btn btn-secondary btn-sm">Back to tokens</Link>} />
+        <EmptyState
+          title="That is not a token address"
+          action={
+            <Link to="/" className="btn btn-secondary btn-sm">
+              Back to tokens
+            </Link>
+          }
+        />
       </div>
     );
   }
@@ -60,8 +68,17 @@ export function Token() {
     const missing = (error as Error | undefined)?.message === "not-found";
     return (
       <div className="container page">
-        <EmptyState title={missing ? "No launch at this address" : "Could not load this launch"} action={<Link to="/" className="btn btn-secondary btn-sm">Back to tokens</Link>}>
-          {missing ? "This address was not created by this launchpad. Check that you have the right token." : "The network did not answer. Try again in a moment."}
+        <EmptyState
+          title={missing ? "No launch at this address" : "Could not load this launch"}
+          action={
+            <Link to="/" className="btn btn-secondary btn-sm">
+              Back to tokens
+            </Link>
+          }
+        >
+          {missing
+            ? "This address was not created by this launchpad. Check that you have the right token."
+            : "The network did not answer. Try again in a moment."}
         </EmptyState>
       </div>
     );
@@ -97,22 +114,20 @@ export function Token() {
             </div>
           </div>
         </div>
+        <div className="token-price">
+          <span className="label">Price</span>
+          <span className="token-price-value figure">
+            {formatPrice(launch.priceWad)}
+            <span className="unit">ETH</span>
+          </span>
+          <Change bps={launch.changeBps} />
+        </div>
       </div>
 
       <div className="stat-strip">
         <div>
-          <span className="label">Price</span>
-          <span className="figure mono">{formatPrice(launch.priceWad)} ETH</span>
-        </div>
-        <div>
           <span className="label">Market cap</span>
-          <span className="figure">{formatEth(launch.marketCap, 3)} ETH</span>
-        </div>
-        <div>
-          <span className="label">Since launch</span>
-          <span className="figure">
-            <Change bps={launch.changeBps} />
-          </span>
+          <span className="figure">{formatEth(launch.marketCap, 4)} ETH</span>
         </div>
         <div>
           <span className="label">24h volume</span>
@@ -121,6 +136,10 @@ export function Token() {
         <div>
           <span className="label">{listed ? "Trading in" : "Raised"}</span>
           <span className="figure">{listed ? "Locked pool" : `${formatEth(launch.raised, 4)} ETH`}</span>
+        </div>
+        <div>
+          <span className="label">Trades</span>
+          <span className="figure">{trades ? trades.length.toLocaleString("en-US") : "—"}</span>
         </div>
       </div>
 
@@ -271,6 +290,7 @@ export function Token() {
                   <span className="label">Locked pool</span>
                   <span className="badge badge-blue">Graduated</span>
                 </div>
+                <CurveFigure progress={1} listed variant="panel" />
                 <div className="kv compact">
                   <div>
                     <span className="muted">Pool</span>
@@ -295,15 +315,17 @@ export function Token() {
                     <span className="mono">{formatCompact(launch.lockedSupply)}</span>
                   </div>
                 </div>
-                <p className="muted small">The position belongs to the locker contract, which has no way to withdraw it. Pool fees are split like curve fees.</p>
+                <p className="muted small">
+                  The position belongs to the locker contract, which has no way to withdraw it. Pool fees are split like curve fees.
+                </p>
               </div>
             ) : (
               <div className="panel">
                 <div className="row-between">
                   <span className="label">Bonding curve</span>
-                  <span className="mono small">{formatPercent(launch.progressBps)}</span>
+                  <span className="figure small">{formatPercent(launch.progressBps)} sold</span>
                 </div>
-                <Progress bps={launch.progressBps} label="Graduation progress" />
+                <CurveFigure progress={launch.progressBps / 10_000} variant="panel" />
                 <div className="kv compact">
                   <div>
                     <span className="muted">Raised</span>
@@ -320,7 +342,9 @@ export function Token() {
                     <span className="mono">{formatCompact(launch.reserveFloor)}</span>
                   </div>
                 </div>
-                {openingActive && <p className="notice notice-warn">Opening tax is active and falls to zero by {new Date(windowEnds * 1000).toLocaleTimeString()}.</p>}
+                {openingActive && (
+                  <p className="notice notice-warn">Opening tax is active and falls to zero by {new Date(windowEnds * 1000).toLocaleTimeString()}.</p>
+                )}
               </div>
             )}
 

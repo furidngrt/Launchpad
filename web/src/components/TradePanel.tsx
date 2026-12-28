@@ -80,14 +80,20 @@ export function TradePanel({ launch }: { launch: LaunchDetail }) {
       const [balance, allowance, exempt, windowActive] = await Promise.all([
         reader.readContract({ address: launch.address, abi: abis.LaunchToken, functionName: "balanceOf", args: [viewer] }) as Promise<bigint>,
         reader.readContract({ address: launch.address, abi: abis.LaunchToken, functionName: "allowance", args: [viewer, spender] }) as Promise<bigint>,
-        inPool ? false : (reader.readContract({ address: curve, abi: abis.BondingCurve, functionName: "openingTaxExempt", args: [viewer] }) as Promise<boolean>),
+        inPool
+          ? false
+          : (reader.readContract({ address: curve, abi: abis.BondingCurve, functionName: "openingTaxExempt", args: [viewer] }) as Promise<boolean>),
         inPool ? false : (reader.readContract({ address: curve, abi: abis.BondingCurve, functionName: "openingWindowActive" }) as Promise<boolean>),
       ]);
       return { balance, allowance, exempt, windowActive };
     },
   });
 
-  const { data: quote, isFetching: quoting, isError: quoteFailed } = useQuery({
+  const {
+    data: quote,
+    isFetching: quoting,
+    isError: quoteFailed,
+  } = useQuery({
     queryKey: ["quote", side, inPool ? "pool" : "curve", launch.address, parsed?.toString(), viewer],
     enabled: parsed !== undefined && (phase === PHASE.Curve || inPool),
     retry: 1,
@@ -162,8 +168,8 @@ export function TradePanel({ launch }: { launch: LaunchDetail }) {
           <span className="badge badge-amber">Graduating</span>
         </div>
         <p className="muted">
-          The curve sold out. Moving it into its locked pool is permissionless: anyone can finish it with one transaction, and trading
-          resumes here straight after.
+          The curve sold out. Moving it into its locked pool is permissionless: anyone can finish it with one transaction, and trading resumes here straight
+          after.
         </p>
         {isConnected && chainId === chain.id ? (
           <button
@@ -267,7 +273,10 @@ export function TradePanel({ launch }: { launch: LaunchDetail }) {
             </button>
           ))}
         </div>
-        <span className={`route ${inPool ? "route-pool" : "route-curve"}`} title={inPool ? "Trades against the locked liquidity pool" : "Trades against the bonding curve"}>
+        <span
+          className={`route ${inPool ? "route-pool" : "route-curve"}`}
+          title={inPool ? "Trades against the locked liquidity pool" : "Trades against the bonding curve"}
+        >
           <span className="route-dot" aria-hidden />
           {inPool ? `Pool · ${formatPercent(poolFeeBps, 0)}` : "Curve"}
         </span>
@@ -346,9 +355,7 @@ export function TradePanel({ launch }: { launch: LaunchDetail }) {
       {current && (
         <div className="swap-details">
           <button type="button" className="details-toggle" onClick={() => setShowDetails((v) => !v)} aria-expanded={showDetails}>
-            <span>
-              Minimum {side === "buy" ? `${formatCompact(minOut)} ${launch.symbol}` : `${formatEth(minOut, 6)} ETH`}
-            </span>
+            <span>Minimum {side === "buy" ? `${formatCompact(minOut)} ${launch.symbol}` : `${formatEth(minOut, 6)} ETH`}</span>
             <span className={`impact ${highImpact ? "high" : ""}`}>
               Impact {formatPercent(impactBps, impactBps < 100 ? 2 : 1)}
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden className={showDetails ? "flip" : ""}>
