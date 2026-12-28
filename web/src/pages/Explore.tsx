@@ -85,9 +85,7 @@ export function Explore() {
               <span className="status-dot live" aria-hidden />
               Live on {chain.name}
             </span>
-            <h1 className="display">
-              Fair launches that graduate into <em>liquidity nobody can pull.</em>
-            </h1>
+            <h1 className="display">Fair launches that graduate into liquidity nobody can pull.</h1>
             <p className="intro-lede">
               Every token starts on a bonding curve with its whole supply. When the curve fills, it moves into a pool whose liquidity is locked forever, and you
               keep trading it right here.

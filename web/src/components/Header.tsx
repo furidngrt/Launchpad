@@ -20,7 +20,7 @@ function readTheme(): Theme {
 function setTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute("content", theme === "dark" ? "#0f0f0e" : "#f7f6f2");
+  meta?.setAttribute("content", theme === "dark" ? "#0c0c0d" : "#fafafa");
   try {
     localStorage.setItem("theme", theme);
   } catch {

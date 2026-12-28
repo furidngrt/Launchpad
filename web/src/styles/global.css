@@ -1,50 +1,49 @@
 /*
  * Launchpad interface.
  *
- * Paper and ink: a warm off-white page, white sheets, hairline rules and one
- * dark ink for emphasis. Numbers are set in a monospace with tabular figures,
- * headlines in a serif, everything else in a quiet grotesque. Colour is kept
- * for meaning only: green and red for direction, one warm signal for "live".
- * No gradients, no glow. Light is the default; dark is a printed negative.
+ * A quiet catalogue layout: neutral white sheets on a near-white page, dashed
+ * hairline rules for structure, one grotesque for words and a monospace with
+ * tabular figures for every number. Colour carries meaning only: green and red
+ * for direction, one blue for focus and live state. No gradients, no glow.
+ * Light is the default; dark keeps the same structure.
  */
 :root {
   color-scheme: light;
-  --bg: #f7f6f2;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --surface-2: #f3f2ed;
-  --surface-3: #e9e7e0;
-  --border: #e5e2da;
-  --border-strong: #d3cfc4;
-  --rule: #d9d5ca;
-  --text: #17160f;
-  --text-2: #46443c;
-  --muted: #86837a;
-  --faint: #b3afa4;
-  --ink: #17160f;
-  --ink-hover: #2c2b23;
-  --ink-text: #faf9f5;
-  --signal: #d4541f;
-  --signal-soft: rgba(212, 84, 31, 0.1);
-  --up: #16784b;
-  --down: #c0392f;
-  --up-soft: rgba(22, 120, 75, 0.09);
-  --down-soft: rgba(192, 57, 47, 0.08);
-  --up-volume: rgba(22, 120, 75, 0.22);
-  --down-volume: rgba(192, 57, 47, 0.2);
-  --blue: #2f5c9e;
-  --blue-soft: rgba(47, 92, 158, 0.09);
-  --amber: #9a6512;
-  --amber-soft: rgba(154, 101, 18, 0.1);
-  --grid: #efede7;
-  --chart-line: #17160f;
-  --overlay: rgba(23, 22, 15, 0.32);
-  --shadow-1: 0 1px 0 rgba(23, 22, 15, 0.04), 0 1px 2px rgba(23, 22, 15, 0.05);
-  --shadow-2: 0 1px 2px rgba(23, 22, 15, 0.05), 0 8px 24px -8px rgba(23, 22, 15, 0.12);
-  --shadow-pop: 0 2px 4px rgba(23, 22, 15, 0.06), 0 18px 48px -12px rgba(23, 22, 15, 0.22);
-  --press: inset 0 -1px 0 rgba(23, 22, 15, 0.06);
-  --ring: 0 0 0 3px rgba(23, 22, 15, 0.14);
+  --surface-2: #f4f4f5;
+  --surface-3: #eaeaec;
+  --border: #e6e6e9;
+  --border-strong: #d4d4d9;
+  --rule: #dadade;
+  --text: #111113;
+  --text-2: #3f3f46;
+  --muted: #7a7a83;
+  --faint: #b1b1b8;
+  --ink: #111113;
+  --ink-hover: #2a2a2e;
+  --ink-text: #ffffff;
+  --signal: #1d64f2;
+  --signal-soft: rgba(29, 100, 242, 0.12);
+  --up: #138a52;
+  --down: #d03b31;
+  --up-soft: rgba(19, 138, 82, 0.09);
+  --down-soft: rgba(208, 59, 49, 0.08);
+  --up-volume: rgba(19, 138, 82, 0.22);
+  --down-volume: rgba(208, 59, 49, 0.2);
+  --blue: #1d64f2;
+  --blue-soft: rgba(29, 100, 242, 0.09);
+  --amber: #a15c07;
+  --amber-soft: rgba(161, 92, 7, 0.09);
+  --grid: #f0f0f2;
+  --chart-line: #111113;
+  --overlay: rgba(17, 17, 19, 0.32);
+  --shadow-1: 0 1px 0 rgba(17, 17, 19, 0.03), 0 1px 2px rgba(17, 17, 19, 0.05);
+  --shadow-2: 0 1px 2px rgba(17, 17, 19, 0.05), 0 8px 24px -8px rgba(17, 17, 19, 0.12);
+  --shadow-pop: 0 2px 4px rgba(17, 17, 19, 0.06), 0 18px 48px -12px rgba(17, 17, 19, 0.22);
+  --press: inset 0 -1px 0 rgba(17, 17, 19, 0.06);
+  --ring: 0 0 0 3px rgba(29, 100, 242, 0.22);
   --font: "Instrument Sans", ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --radius: 12px;
@@ -55,40 +54,40 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f0f0e;
-  --surface: #161614;
-  --surface-2: #1c1c19;
-  --surface-3: #252521;
-  --border: #252420;
-  --border-strong: #35342e;
-  --rule: #2c2b26;
-  --text: #edece6;
-  --text-2: #c2c0b7;
-  --muted: #8a887e;
-  --faint: #5c5a52;
-  --ink: #edece6;
+  --bg: #0c0c0d;
+  --surface: #141416;
+  --surface-2: #1a1a1d;
+  --surface-3: #232327;
+  --border: #232326;
+  --border-strong: #313136;
+  --rule: #2a2a2e;
+  --text: #ededef;
+  --text-2: #c3c3c9;
+  --muted: #85858e;
+  --faint: #55555c;
+  --ink: #ededef;
   --ink-hover: #ffffff;
-  --ink-text: #121210;
-  --signal: #e46d3d;
-  --signal-soft: rgba(228, 109, 61, 0.13);
-  --up: #46b682;
-  --down: #e3655b;
-  --up-soft: rgba(70, 182, 130, 0.11);
-  --down-soft: rgba(227, 101, 91, 0.11);
-  --up-volume: rgba(70, 182, 130, 0.26);
-  --down-volume: rgba(227, 101, 91, 0.26);
-  --blue: #86a8dc;
-  --blue-soft: rgba(134, 168, 220, 0.12);
-  --amber: #d6a14d;
-  --amber-soft: rgba(214, 161, 77, 0.12);
-  --grid: #1d1d1a;
-  --chart-line: #edece6;
+  --ink-text: #0c0c0d;
+  --signal: #6b98ff;
+  --signal-soft: rgba(107, 152, 255, 0.15);
+  --up: #3fbf83;
+  --down: #ef6a5f;
+  --up-soft: rgba(63, 191, 131, 0.11);
+  --down-soft: rgba(239, 106, 95, 0.11);
+  --up-volume: rgba(63, 191, 131, 0.26);
+  --down-volume: rgba(239, 106, 95, 0.26);
+  --blue: #6b98ff;
+  --blue-soft: rgba(107, 152, 255, 0.12);
+  --amber: #e0a24a;
+  --amber-soft: rgba(224, 162, 74, 0.12);
+  --grid: #1b1b1e;
+  --chart-line: #ededef;
   --overlay: rgba(0, 0, 0, 0.6);
   --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3);
   --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -10px rgba(0, 0, 0, 0.6);
   --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.4), 0 22px 56px -12px rgba(0, 0, 0, 0.75);
   --press: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --ring: 0 0 0 3px rgba(237, 236, 230, 0.16);
+  --ring: 0 0 0 3px rgba(107, 152, 255, 0.28);
 }
 
 @media (min-width: 720px) {
@@ -131,11 +130,9 @@ h3 {
 }
 
 h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 34px;
-  line-height: 1.08;
-  letter-spacing: -0.005em;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 h2 {
@@ -333,7 +330,7 @@ img {
 .brand-name {
   font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .logo-mark {
@@ -927,8 +924,7 @@ kbd {
   border: 1px solid var(--border-strong);
   color: var(--muted);
   font-size: 10px;
-  font-style: italic;
-  font-family: var(--serif);
+  font-weight: 600;
   cursor: help;
 }
 
@@ -1031,10 +1027,8 @@ kbd {
 }
 
 .empty h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 24px;
-  letter-spacing: 0;
+  font-size: 17px;
+  letter-spacing: -0.02em;
 }
 
 .empty p {
@@ -1246,16 +1240,11 @@ kbd {
 }
 
 .display {
-  max-width: 820px;
-  font-size: clamp(38px, 6.2vw, 64px);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  max-width: 760px;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   text-wrap: balance;
-}
-
-.display em {
-  font-style: italic;
-  color: var(--text-2);
 }
 
 .intro-lede {
@@ -1362,11 +1351,20 @@ a.spotlight:hover {
 
 .spotlight-tag {
   justify-self: start;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--signal);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.spotlight-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
 }
 
 .spotlight-head {
@@ -1377,9 +1375,10 @@ a.spotlight:hover {
 }
 
 .spotlight-name {
-  font-family: var(--serif);
-  font-size: 30px;
-  line-height: 1.05;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .spotlight-stats {
@@ -1764,7 +1763,7 @@ a.row:hover {
 }
 
 .token-name-row h1 {
-  font-size: 36px;
+  font-size: 30px;
   overflow-wrap: anywhere;
 }
 
@@ -2571,10 +2570,9 @@ input[type="range"] {
 }
 
 .launch-card-title strong {
-  font-family: var(--serif);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.1;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .preview-description {
@@ -2737,10 +2735,8 @@ input[type="range"] {
 }
 
 .step h3 {
-  font-family: var(--serif);
-  font-size: 24px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
 }
 
 .step p {
@@ -2749,9 +2745,9 @@ input[type="range"] {
 }
 
 .step-number {
-  font-family: var(--mono);
+  color: var(--muted);
   font-size: 12px;
-  color: var(--signal);
+  font-weight: 500;
 }
 
 @container main (min-width: 820px) {
@@ -2952,10 +2948,8 @@ input[type="range"] {
 }
 
 .modal-head h3 {
-  font-family: var(--serif);
-  font-size: 24px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
 }
 
 .wallet-list {

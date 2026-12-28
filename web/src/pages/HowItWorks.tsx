@@ -36,7 +36,7 @@ export function HowItWorks() {
       <div className="steps">
         {STEPS.map(([title, body], i) => (
           <div key={title} className="panel step">
-            <span className="step-number">{String(i + 1).padStart(2, "0")}</span>
+            <span className="step-number">Step {i + 1}</span>
             <h3>{title}</h3>
             <p className="muted">{body}</p>
           </div>
